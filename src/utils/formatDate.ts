@@ -1,0 +1,25 @@
+export const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+};
+
+export const formatTime = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
+export const formatDateTime = (dateString: string): string => {
+  return `${formatDate(dateString)} at ${formatTime(dateString)}`;
+};
+
+export const formatPrice = (price: string): string => {
+  const numPrice = parseFloat(price);
+  return numPrice === 0 ? 'Free' : `$${numPrice.toFixed(2)}`;
+};
